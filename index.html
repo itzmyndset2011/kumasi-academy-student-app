@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kumasi Academy Student App</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 450px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #0002;
+}
+
+header {
+    background: #173d68;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+h2 {
+    color: #173d68;
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: #173d68;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+#result {
+    display: none;
+    background: #e8f5e9;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #777;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>KUMASI ACADEMY</h1>
+    <p>STUDENT REGISTRATION APP</p>
+</header>
+
+<h2>Welcome!</h2>
+<p>Enter your details below to create a student profile.</p>
+
+<form id="studentForm">
+
+<label>Full Name</label>
+<input type="text" id="name" placeholder="Enter your name" required>
+
+<label>Age</label>
+<input type="number" id="age" min="1" max="120" placeholder="Enter your age" required>
+
+<label>Class</label>
+<select id="className" required>
+    <option value="">Select your class</option>
+    <option>1 Science</option>
+    <option>1 Arts</option>
+    <option>2 Science</option>
+    <option>2 Arts</option>
+    <option>3 Science</option>
+    <option>3 Arts</option>
+</select>
+
+<button type="submit">Register Student</button>
+
+</form>
+
+<div id="result">
+    <h3>Student Profile</h3>
+    <p id="studentDetails"></p>
+</div>
+
+<footer>
+    Kumasi Academy Student Project
+    <br>Learning Today, Leading Tomorrow.
+</footer>
+
+</div>
+
+<script>
+document.getElementById("studentForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let studentClass = document.getElementById("className").value;
+
+    document.getElementById("studentDetails").innerHTML =
+        "<strong>Name:</strong> " + name +
+        "<br><strong>Age:</strong> " + age +
+        "<br><strong>Class:</strong> " + studentClass;
+
+    document.getElementById("result").style.display = "block";
+
+});
+</script>
+
+</body>
+</html>
+
+HTML
