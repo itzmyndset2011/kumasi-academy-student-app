@@ -1,153 +1,533 @@
 
+<!
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kumasi Academy Student App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kumasi Academy | Student App</title>
 
 <style>
-body {
-    font-family: Arial, sans-serif;
-    background: #eef2f7;
-    margin: 0;
-    padding: 20px;
-}
+* { box-sizing:border-box; }
 
-.container {
-    max-width: 450px;
-    margin: 30px auto;
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px #0002;
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f1f5f9;
+  color:#172b45;
 }
 
 header {
-    background: #173d68;
-    color: white;
-    text-align: center;
-    padding: 22px;
-    border-radius: 12px;
+  background:#12385e;
+  color:white;
+  padding:22px;
+  text-align:center;
 }
 
-h2 {
-    color: #173d68;
-    text-align: center;
+header h1 { margin:0; font-size:24px; }
+header p { margin:7px 0 0; color:#d6e5f5; }
+
+.container {
+  max-width:1000px;
+  margin:25px auto;
+  padding:15px;
 }
 
-label {
-    display: block;
-    margin-top: 15px;
-    font-weight: bold;
+.card {
+  background:white;
+  padding:22px;
+  border-radius:14px;
+  margin-bottom:18px;
+  box-shadow:0 3px 12px #0000000d;
 }
 
-input, select {
-    width: 100%;
-    padding: 12px;
-    margin-top: 7px;
-    box-sizing: border-box;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-    font-size: 16px;
+h2 { color:#12385e; }
+
+input,select {
+  width:100%;
+  padding:13px;
+  margin:8px 0 16px;
+  border:1px solid #ccd5df;
+  border-radius:8px;
+  font-size:15px;
 }
 
 button {
-    width: 100%;
-    padding: 14px;
-    margin-top: 22px;
-    background: #173d68;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    font-size: 16px;
+  border:0;
+  padding:12px 17px;
+  border-radius:8px;
+  background:#174d7c;
+  color:white;
+  font-size:14px;
+  cursor:pointer;
 }
 
-#result {
-    display: none;
-    background: #e8f5e9;
-    padding: 15px;
-    margin-top: 20px;
-    border-radius: 8px;
+button:hover { background:#0d3152; }
+
+.secondary { background:#64748b; }
+.danger { background:#b42318; }
+
+.nav {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.nav button { flex:1; min-width:100px; }
+
+.hidden { display:none !important; }
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:14px;
+}
+
+.stat {
+  background:#e8f1fa;
+  padding:20px;
+  border-radius:12px;
+}
+
+.stat strong {
+  display:block;
+  font-size:27px;
+  margin-top:8px;
+  color:#12385e;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:450px;
+}
+
+th,td {
+  padding:13px;
+  text-align:left;
+  border-bottom:1px solid #e2e8f0;
+}
+
+th { background:#eaf1f8; }
+
+.table-wrap { overflow-x:auto; }
+
+.badge {
+  background:#dcfce7;
+  color:#166534;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:12px;
+}
+
+.notice {
+  background:#fff7df;
+  border-left:4px solid #d69b19;
+  padding:12px;
+  font-size:13px;
+  line-height:1.5;
+  margin:12px 0;
 }
 
 footer {
-    text-align: center;
-    margin-top: 25px;
-    color: #777;
-    font-size: 12px;
+  text-align:center;
+  padding:25px;
+  color:#64748b;
+  font-size:13px;
+}
+
+label { font-weight:bold; }
+
+@media(max-width:500px) {
+  header h1 { font-size:20px; }
+  .card { padding:17px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-
 <header>
-    <h1>KUMASI ACADEMY</h1>
-    <p>STUDENT REGISTRATION APP</p>
+  <h1>KUMASI ACADEMY</h1>
+  <p>STUDENT MANAGEMENT APP</p>
+  <p>Learning Today, Leading Tomorrow</p>
 </header>
 
-<h2>Welcome!</h2>
-<p>Enter your details below to create a student profile.</p>
+<div class="container">
 
-<form id="studentForm">
+<!-- LOGIN -->
+<section id="loginPage" class="card">
+  <h2>Welcome Back!</h2>
+  <p>Sign in to access your dashboard.</p>
 
-<label>Full Name</label>
-<input type="text" id="name" placeholder="Enter your name" required>
+  <form id="loginForm">
+    <label>Email address</label>
+    <input id="email" type="email" required
+      placeholder="Enter demonstration email">
 
-<label>Age</label>
-<input type="number" id="age" min="1" max="120" placeholder="Enter your age" required>
+    <label>Password</label>
+    <input id="password" type="password" required
+      placeholder="Enter demonstration password">
 
-<label>Class</label>
-<select id="className" required>
-    <option value="">Select your class</option>
-    <option>1 Science</option>
-    <option>1 Arts</option>
-    <option>2 Science</option>
-    <option>2 Arts</option>
-    <option>3 Science</option>
-    <option>3 Arts</option>
-</select>
+    <button type="submit">Login</button>
+  </form>
 
-<button type="submit">Register Student</button>
+  <div class="notice">
+    DEMONSTRATION ACCESS ONLY. Do not use real student
+    accounts or confidential information.
+    <br><br>
+    Student: student@demo.com / student123
+    <br>
+    Admin: admin@demo.com / admin123
+  </div>
 
-</form>
+  <p id="loginMessage" role="alert"></p>
+</section>
 
-<div id="result">
-    <h3>Student Profile</h3>
-    <p id="studentDetails"></p>
+<!-- APPLICATION -->
+<section id="appPage" class="hidden">
+
+  <div class="card">
+    <h2 id="welcome">Dashboard</h2>
+    <p id="roleText"></p>
+    <button class="secondary" id="logout">Logout</button>
+  </div>
+
+  <nav class="nav">
+    <button data-page="dashboard">Dashboard</button>
+    <button data-page="results">Results</button>
+    <button id="adminNav" data-page="admin"
+      class="hidden">Administration</button>
+  </nav>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="appSection">
+    <div class="card">
+      <h2>Dashboard Overview</h2>
+
+      <div class="stats">
+        <div class="stat">
+          Total Results
+          <strong id="totalResults">0</strong>
+        </div>
+
+        <div class="stat">
+          Average Score
+          <strong id="averageScore">0%</strong>
+        </div>
+
+        <div class="stat">
+          Subjects
+          <strong id="subjectCount">0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Student Information</h2>
+      <p><b>Name:</b> <span id="studentName"></span></p>
+      <p><b>Class:</b> <span id="studentClass"></span></p>
+      <p><b>Account:</b> <span id="accountRole"></span></p>
+    </div>
+
+    <div class="card">
+      <h2>Announcements</h2>
+      <p>Welcome to the Kumasi Academy Student App.</p>
+      <p>Use the navigation buttons to explore the system.</p>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="appSection hidden">
+    <div class="card">
+      <h2>Academic Results</h2>
+      <p>Your demonstration academic records.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Score</th>
+              <th>Grade</th>
+              <th>Remark</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="admin" class="appSection hidden">
+
+    <div class="card">
+      <h2>Administrator Dashboard</h2>
+      <p>Manage demonstration academic records.</p>
+
+      <form id="resultForm">
+        <label>Student name</label>
+        <input id="newName" required
+          placeholder="Fictional student name">
+
+        <label>Class</label>
+        <input id="newClass" required
+          placeholder="Example: 2 Science">
+
+        <label>Subject</label>
+        <input id="newSubject" required
+          placeholder="Example: Mathematics">
+
+        <label>Score (0–100)</label>
+        <input id="newScore" type="number"
+          min="0" max="100" required>
+
+        <button type="submit">Add Result</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Manage Sample Records</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Class</th>
+              <th>Subject</th>
+              <th>Score</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+</section>
+
+<div class="notice">
+  Educational demonstration only. This website has no secure
+  server, real user authentication or central database.
+  Records entered here stay in this browser.
+</div>
+
 </div>
 
 <footer>
-    Kumasi Academy Student Project
-    <br>Learning Today, Leading Tomorrow.
+  Kumasi Academy Student Project<br>
+  Independent educational demonstration
 </footer>
 
-</div>
-
 <script>
-document.getElementById("studentForm")
-.addEventListener("submit", function(event) {
 
-    event.preventDefault();
+// DEMONSTRATION DATA ONLY
+const sampleResults = [
+  {name:"Alex Mensah", className:"2 Science",
+   subject:"Mathematics", score:82},
+  {name:"Alex Mensah", className:"2 Science",
+   subject:"English", score:75},
+  {name:"Alex Mensah", className:"2 Science",
+   subject:"Biology", score:88},
+  {name:"Alex Mensah", className:"2 Science",
+   subject:"Physics", score:69}
+];
 
-    let name = document.getElementById("name").value;
-    let age = document.getElementById("age").value;
-    let studentClass = document.getElementById("className").value;
+let records = [...sampleResults];
+let currentUser = null;
 
-    document.getElementById("studentDetails").innerHTML =
-        "<strong>Name:</strong> " + name +
-        "<br><strong>Age:</strong> " + age +
-        "<br><strong>Class:</strong> " + studentClass;
+const $ = id => document.getElementById(id);
 
-    document.getElementById("result").style.display = "block";
+function grade(score) {
+  if(score >= 80) return "A";
+  if(score >= 70) return "B";
+  if(score >= 60) return "C";
+  if(score >= 50) return "D";
+  return "F";
+}
 
+function remark(score) {
+  return score >= 50 ? "Pass" : "Needs improvement";
+}
+
+// DEMO LOGIN
+$("loginForm").addEventListener("submit",function(e) {
+  e.preventDefault();
+
+  const email = $("email").value.trim().toLowerCase();
+  const password = $("password").value;
+
+  if(email === "student@demo.com" &&
+     password === "student123") {
+    currentUser = "student";
+  }
+  else if(email === "admin@demo.com" &&
+          password === "admin123") {
+    currentUser = "admin";
+  }
+  else {
+    $("loginMessage").textContent =
+      "Incorrect demonstration login details.";
+    return;
+  }
+
+  $("loginPage").classList.add("hidden");
+  $("appPage").classList.remove("hidden");
+
+  $("welcome").textContent =
+    currentUser === "admin" ?
+    "Welcome, Administrator!" : "Welcome, Alex Mensah!";
+
+  $("roleText").textContent =
+    currentUser === "admin" ?
+    "Administrator demonstration account" :
+    "Student demonstration account";
+
+  $("studentName").textContent =
+    currentUser === "admin" ? "Demo Administrator" : "Alex Mensah";
+
+  $("studentClass").textContent =
+    currentUser === "admin" ? "Administration" : "2 Science";
+
+  $("accountRole").textContent = currentUser;
+
+  $("adminNav").classList.toggle(
+    "hidden",currentUser !== "admin");
+
+  showPage("dashboard");
+  render();
 });
+
+// NAVIGATION
+function showPage(page) {
+  if(page === "admin" && currentUser !== "admin") {
+    return;
+  }
+
+  document.querySelectorAll(".appSection")
+    .forEach(section => section.classList.add("hidden"));
+
+  $(page).classList.remove("hidden");
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click",() => {
+    showPage(button.dataset.page);
+  });
+});
+
+// DASHBOARD AND RESULTS
+function render() {
+  const visible = currentUser === "admin" ?
+    records : records.filter(r =>
+      r.name === "Alex Mensah");
+
+  const total = visible.length;
+
+  const average = total ?
+    visible.reduce((sum,r) => sum + r.score,0)/total : 0;
+
+  $("totalResults").textContent = total;
+  $("averageScore").textContent = average.toFixed(1) + "%";
+  $("subjectCount").textContent =
+    new Set(visible.map(r => r.subject)).size;
+
+  const resultsBody = $("resultsBody");
+  resultsBody.replaceChildren();
+
+  visible.forEach(r => {
+    const tr = document.createElement("tr");
+
+    [r.subject,r.score,grade(r.score),remark(r.score)]
+      .forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+
+    resultsBody.appendChild(tr);
+  });
+
+  renderAdmin();
+}
+
+// ADMIN RECORDS
+function renderAdmin() {
+  const body = $("adminBody");
+  body.replaceChildren();
+
+  records.forEach((r,index) => {
+    const tr = document.createElement("tr");
+
+    [r.name,r.className,r.subject,r.score]
+      .forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+
+    const action = document.createElement("td");
+    const button = document.createElement("button");
+
+    button.textContent = "Delete";
+    button.className = "danger";
+
+    button.addEventListener("click",() => {
+      if(confirm("Delete this demonstration record?")) {
+        records.splice(index,1);
+        render();
+      }
+    });
+
+    action.appendChild(button);
+    tr.appendChild(action);
+    body.appendChild(tr);
+  });
+}
+
+// ADD SAMPLE RESULT
+$("resultForm").addEventListener("submit",function(e) {
+  e.preventDefault();
+
+  if(currentUser !== "admin") return;
+
+  const score = Number($("newScore").value);
+
+  if(!Number.isInteger(score) || score < 0 || score > 100) {
+    alert("Enter a whole-number score between 0 and 100.");
+    return;
+  }
+
+  records.push({
+    name:$("newName").value.trim(),
+    className:$("newClass").value.trim(),
+    subject:$("newSubject").value.trim(),
+    score:score
+  });
+
+  this.reset();
+  render();
+
+  alert("Demonstration result added.");
+});
+
+// LOGOUT
+$("logout").addEventListener("click",() => {
+  currentUser = null;
+
+  $("appPage").classList.add("hidden");
+  $("loginPage").classList.remove("hidden");
+
+  $("loginForm").reset();
+  $("loginMessage").textContent = "";
+});
+
 </script>
 
 </body>
 </html>
-
-HTML
